@@ -1,0 +1,9 @@
+name: action-selftest
+on:
+  push:
+    branches: [main]
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ACTIONS_WORK_OK"
