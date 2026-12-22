@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-12-22 11:36:24 +0800",
+  "source": "蛋卷基金指数估值接口 https://danjuanfunds.com/djapi/index_eva/dj",
+  "tier_rule": "<20%低估 / 20-40%偏低 / 40-60%居中 / 60-80%偏高 / >=80%高估（按PE历史分位）",
+  "indices": {
+    "上证50": {
+      "tier": "高估",
+      "pe_pct": 85.72,
+      "pe": 11.7829,
+      "pb": 1.2766,
+      "pb_pct": 67.92,
+      "date": "12-21",
+      "code": "SH000016"
+    },
+    "沪深300": {
+      "tier": "居中",
+      "pe_pct": 57.84,
+      "pe": 13.1429,
+      "pb": 1.3641,
+      "pb_pct": 28.6,
+      "date": "12-21",
+      "code": "SH000300"
+    },
+    "中证500": {
+      "tier": "居中",
+      "pe_pct": 51.08,
+      "pe": 26.0678,
+      "pb": 1.9197,
+      "pb_pct": 49.44,
+      "date": "12-21",
+      "code": "SH000905"
+    },
+    "中证1000": {
+      "tier": "偏低",
+      "pe_pct": 38.52,
+      "pe": 36.3015,
+      "pb": 1.9587,
+      "pb_pct": 12.0,
+      "date": "12-21",
+      "code": "SH000852"
+    },
+    "创业板指": {
+      "tier": "低估",
+      "pe_pct": 6.32,
+      "pe": 27.335,
+      "pb": 3.9183,
+      "pb_pct": 18.68,
+      "date": "12-21",
+      "code": "SZ399006"
+    },
+    "科创50": {
+      "tier": "偏低",
+      "pe_pct": 22.95,
+      "pe": 43.5354,
+      "pb": 7.5622,
+      "pb_pct": 88.11,
+      "date": "12-21",
+      "code": "SH000688"
+    },
+    "深证成指": {
+      "tier": "偏低",
+      "pe_pct": 25.28,
+      "pe": 23.6964,
+      "pb": 2.2546,
+      "pb_pct": 18.68,
+      "date": "12-21",
+      "code": "SZ399001"
+    },
+    "上证指数": {
+      "tier": "无数据",
+      "pe_pct": null,
+      "pe": null,
+      "pb": null,
+      "pb_pct": null,
+      "date": null,
+      "code": null
+    },
+    "北证50": {
+      "tier": "无数据",
+      "pe_pct": null,
+      "pe": null,
+      "pb": null,
+      "pb_pct": null,
+      "date": null,
+      "code": null
+    },
+    "中小100": {
+      "tier": "无数据",
+      "pe_pct": null,
+      "pe": null,
+      "pb": null,
+      "pb_pct": null,
+      "date": null,
+      "code": null
+    }
+  }
+}
