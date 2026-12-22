@@ -1,0 +1,40 @@
+name: 宽基估值跨档监控
+
+on:
+  schedule:
+    # UTC 12:00 = 北京时间 20:00，周一至周五（cron 中 0=周日,1-5=周一至周五）
+    - cron: '0 12 * * 1-5'
+  workflow_dispatch:  # 允许手动触发测试
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行估值监控
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 cloud_monitor.py
+
+      - name: 提交快照与报告
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 估值快照.json reports/
+          if git diff --cached --quiet; then
+            echo "无变化，无需提交"
+          else
+            git commit -m "chore: 更新宽基估值快照与报告 $(date +%Y-%m-%d)"
+            git push
+          fi
